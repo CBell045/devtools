@@ -205,7 +205,7 @@ export const tokens = {
       black: '900',
     },
     fontFamily: {
-      sans: 'ui-sans-serif, Inter, system-ui, sans-serif, sans-serif',
+      sans: `'Avenir Next', 'Segoe UI', 'SF Pro Text', 'Helvetica Neue', ui-sans-serif, system-ui, sans-serif`,
       mono: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace`,
     },
   },

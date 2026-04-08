@@ -84,6 +84,15 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
   const { fontFamily, size: fontSize } = font
   const css = goober.css
   const t = (light: string, dark: string) => (theme === 'light' ? light : dark)
+  const shellSurface = t(
+    'linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%)',
+    'linear-gradient(180deg, #171d29 0%, #121722 100%)',
+  )
+  const shellHairline = t('rgba(15, 23, 42, 0.06)', 'rgba(255, 255, 255, 0.06)')
+  const shellShadow = t(
+    '0 10px 24px rgba(15, 23, 42, 0.1)',
+    '0 12px 28px rgba(0, 0, 0, 0.36)',
+  )
 
   return {
     seoTabContainer: css`
@@ -372,13 +381,18 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
       position: fixed;
       overflow-y: hidden;
       overflow-x: hidden;
-      ${panelLocation}: 0;
+      ${panelLocation}: ${isDetached ? size[2] : size[1.5]};
       right: 0;
+      left: 0;
       z-index: 99999;
-      width: 100%;
+      width: auto;
       ${isDetached ? '' : 'max-height: 90%;'}
-      border-top: 1px solid ${t(colors.gray[200], colors.gray[800])};
+      border-top: none;
       transform-origin: top;
+      padding: ${panelLocation === 'top'
+        ? `${isDetached ? size[2] : size[1.5]} ${size[3]} 0`
+        : `0 ${size[3]} ${isDetached ? size[2] : size[1.5]}`};
+      pointer-events: none;
     `,
     devtoolsPanelContainerVisibility: (isOpen: boolean) => {
       return css`
@@ -417,13 +431,18 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
       display: flex;
       font-size: ${fontSize.sm};
       font-family: ${fontFamily.sans};
-      background-color: ${t(colors.white, colors.darkGray[700])};
+      background: ${shellSurface};
       color: ${t(colors.gray[900], colors.gray[300])};
       width: w-screen;
       flex-direction: row;
       overflow-x: hidden;
       overflow-y: hidden;
       height: 100%;
+      border: 1px solid ${shellHairline};
+      border-radius: ${border.radius['3xl']};
+      box-shadow: ${shellShadow};
+      pointer-events: auto;
+      backdrop-filter: blur(10px);
     `,
     dragHandle: (panelLocation: TanStackDevtoolsConfig['panelLocation']) => css`
       position: absolute;
@@ -524,12 +543,17 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      height: 100%;
-      background-color: ${t(colors.gray[50], colors.darkGray[900])};
-      border-right: 1px solid ${t(colors.gray[200], colors.gray[800])};
+      height: calc(100% - ${size[4]});
+      background: transparent;
+      border: none;
       box-shadow: none;
       position: relative;
-      width: ${size[10]};
+      width: ${size[11]};
+      margin: ${size[2]} ${size[1.5]} ${size[2]} ${size[2]};
+      border-radius: ${border.radius.xl};
+      padding: ${size[1]};
+      gap: ${size[1]};
+      overflow: hidden;
     `,
 
     tab: css`
@@ -537,24 +561,30 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
       align-items: center;
       justify-content: center;
       width: 100%;
-      height: ${size[10]};
+      margin: 0;
+      min-height: ${size[10]};
       cursor: pointer;
       font-size: ${fontSize.sm};
       font-family: ${fontFamily.sans};
       color: ${t(colors.gray[600], colors.gray[400])};
       background-color: transparent;
       border: none;
-      transition: all 0.15s ease;
-      border-left: 2px solid transparent;
+      transition: all 0.2s ease;
+      border-radius: ${border.radius.xl};
+      box-shadow: none;
       &:hover:not(.close):not(.active):not(.detach) {
-        background-color: ${t(colors.gray[100], colors.gray[800])};
+        background-color: ${t(
+          'rgba(15, 23, 42, 0.04)',
+          'rgba(255, 255, 255, 0.05)',
+        )};
         color: ${t(colors.gray[900], colors.gray[100])};
-        border-left: 2px solid ${t(colors.gray[900], colors.gray[100])};
+        box-shadow: none;
       }
       &.active {
-        background-color: ${t(colors.gray[100], colors.gray[800])};
-        color: ${t(colors.gray[900], colors.gray[100])};
-        border-left: 2px solid ${t(colors.gray[900], colors.gray[100])};
+        background: transparent;
+        color: ${t(colors.blue[700], colors.blue[300])};
+        font-weight: ${font.weight.semibold};
+        box-shadow: none;
       }
       &.detach {
         &:hover {
@@ -602,15 +632,13 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
     pluginsTabDraw: (isExpanded: boolean) => css`
       width: ${isExpanded ? size[48] : 0};
       height: 100%;
-      background-color: ${t(colors.white, colors.darkGray[900])};
+      background: transparent;
       box-shadow: none;
-      ${isExpanded
-        ? `border-right: 1px solid ${t(colors.gray[200], colors.gray[800])};`
-        : ''}
+      border-right: none;
     `,
     pluginsTabDrawExpanded: css`
       width: ${size[48]};
-      border-right: 1px solid ${t(colors.gray[200], colors.gray[800])};
+      border-right: none;
     `,
     pluginsTabDrawTransition: (mSeconds: number) => {
       return css`
@@ -624,6 +652,8 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
       transform: ${isExpanded ? 'translateX(0)' : 'translateX(-100%)'};
       display: flex;
       flex-direction: column;
+      padding: ${size[2]};
+      gap: ${size[2]};
     `,
 
     pluginsTabSidebarTransition: (mSeconds: number) => {
@@ -635,30 +665,47 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
     pluginsList: css`
       flex: 1;
       overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: ${size[1.5]};
+      padding: ${size[1]};
+      border-radius: ${border.radius.xl};
+      background: transparent;
+      box-shadow: none;
+      margin-bottom: ${size[1]};
     `,
 
     pluginName: css`
       font-size: ${fontSize.xs};
       font-family: ${fontFamily.sans};
       color: ${t(colors.gray[600], colors.gray[400])};
-      padding: ${size[2]};
+      padding: ${size[2]} ${size[2.5]};
       cursor: pointer;
       text-align: center;
-      transition: all 0.15s ease;
-      border-left: 2px solid transparent;
+      transition: all 0.2s ease;
+      border-radius: ${border.radius.xl};
+      background: transparent;
+      box-shadow: none;
 
       &:hover {
-        background-color: ${t(colors.gray[100], colors.gray[800])};
+        background-color: ${t(
+          'rgba(15, 23, 42, 0.04)',
+          'rgba(255, 255, 255, 0.05)',
+        )};
         color: ${t(colors.gray[900], colors.gray[100])};
-        padding: ${size[2]};
+        box-shadow: none;
       }
       &.active {
-        background-color: ${t(colors.gray[100], colors.gray[800])};
-        color: ${t(colors.gray[900], colors.gray[100])};
-        border-left: 2px solid ${t(colors.gray[900], colors.gray[100])};
+        background: transparent;
+        color: ${t(colors.blue[700], colors.blue[300])};
+        font-weight: ${font.weight.semibold};
+        box-shadow: none;
       }
       &.active:hover {
-        background-color: ${t(colors.gray[200], colors.gray[700])};
+        background-color: ${t(
+          'rgba(15, 23, 42, 0.04)',
+          'rgba(255, 255, 255, 0.05)',
+        )};
       }
     `,
     pluginsTabContent: css`
@@ -672,7 +719,7 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
       }
 
       &:not(:last-child) {
-        border-right: 5px solid ${t(colors.purple[200], colors.purple[800])};
+        border-right: 1px solid ${shellHairline};
       }
     `,
 
@@ -684,11 +731,15 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
     conditionalSetting: css`
       margin-left: 1.5rem;
       padding-left: 1rem;
-      border-left: 2px solid ${t(colors.gray[300], colors.gray[600])};
-      background-color: ${t(colors.gray[50], colors.darkGray[900])};
+      border-left: 2px solid ${t(colors.blue[300], colors.blue[700])};
+      background: ${t(colors.white, colors.darkGray[900])};
       padding: 0.75rem;
-      border-radius: 0.375rem;
+      border-radius: 0.75rem;
       margin-top: 0.5rem;
+      box-shadow: ${t(
+        '0 8px 20px rgba(15, 23, 42, 0.08)',
+        '0 10px 22px rgba(0, 0, 0, 0.24)',
+      )};
     `,
     settingRow: css`
       display: grid;
@@ -716,7 +767,10 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
       justify-content: center;
       min-height: 400px;
       padding: 2rem;
-      background: ${t(colors.gray[50], colors.darkGray[700])};
+      background: ${t(
+        'radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 46%), linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%)',
+        'radial-gradient(circle at top right, rgba(96, 165, 250, 0.15), transparent 40%), linear-gradient(180deg, #141b27 0%, #101722 100%)',
+      )};
       width: 100%;
       height: 100%;
     `,
@@ -1467,18 +1521,16 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
       font-size: ${fontSize.xs};
       font-family: ${fontFamily.sans};
       color: ${t(colors.gray[600], colors.gray[400])};
-      padding: ${size[3]} ${size[2]};
+      padding: ${size[2.5]} ${size[2.5]};
       cursor: pointer;
       text-align: center;
-      transition: all 0.15s ease;
-      border-left: 2px solid transparent;
-      background: ${t(
-        'linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%)',
-        'linear-gradient(135deg, #1f2937 0%, #111827 100%)',
-      )};
+      transition: all 0.2s ease;
+      background: transparent;
       font-weight: 600;
       position: relative;
       margin-top: auto;
+      border-radius: ${border.radius.xl};
+      box-shadow: none;
 
       h3 {
         margin: 0;
@@ -1495,12 +1547,8 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
       }
 
       &:hover {
-        background: ${t(
-          'linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%)',
-          'linear-gradient(135deg, #374151 0%, #1f2937 100%)',
-        )};
+        background: ${t('rgba(15, 23, 42, 0.04)', 'rgba(255, 255, 255, 0.05)')};
         color: ${t(colors.gray[900], colors.gray[100])};
-        border-left-color: ${t(colors.blue[500], colors.blue[400])};
 
         h3::before {
           animation: ${sparkle} 0.5s ease-in-out infinite;
@@ -1508,25 +1556,17 @@ const stylesFactory = (theme: DevtoolsStore['settings']['theme']) => {
       }
 
       &.active {
-        background: ${t(
-          'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-          'linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%)',
-        )};
-        color: ${t(colors.white, colors.white)};
-        border-left: 2px solid ${t(colors.blue[600], colors.blue[300])};
-        box-shadow: 0 4px 12px
-          ${t('rgba(59, 130, 246, 0.3)', 'rgba(96, 165, 250, 0.3)')};
+        background: transparent;
+        color: ${t(colors.blue[700], colors.blue[300])};
+        font-weight: ${font.weight.semibold};
 
         h3::before {
-          filter: brightness(0) invert(1);
+          filter: none;
         }
       }
 
       &.active:hover {
-        background: ${t(
-          'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-          'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
-        )};
+        background: ${t('rgba(15, 23, 42, 0.04)', 'rgba(255, 255, 255, 0.05)')};
       }
     `,
   }

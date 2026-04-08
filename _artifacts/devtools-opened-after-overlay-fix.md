@@ -1,0 +1,344 @@
+- generic [active] [ref=e1]:
+  - text: A basic example of using TanStack Devtools with React.
+  - generic [ref=e3]:
+    - heading "TanStack Devtools React Basic Example" [level=1] [ref=e4]
+    - text: "current count: 3"
+    - button "Click me" [ref=e5]
+    - button "Click me to open new window" [ref=e6]
+    - generic [ref=e7]:
+      - heading "Feature component" [level=2] [ref=e8]
+      - button "Nested" [ref=e9]
+      - button "With props" [ref=e10]
+    - paragraph [ref=e11]:
+      - text: As you visit the posts below, you will notice them in a loading state the first time you load them. However, after you return to this list and click on any posts you have already visited again, you will see them load instantly and background refresh right before your eyes!
+      - strong [ref=e12]: (You may need to throttle your network speed to simulate longer loading sequences)
+    - generic [ref=e13]:
+      - heading "Posts" [level=1] [ref=e14]
+      - generic [ref=e22]:
+        - paragraph [ref=e23]:
+          - link "sunt aut facere repellat provident occaecati excepturi optio reprehenderit" [ref=e24] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e25]:
+          - link "qui est esse" [ref=e26] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e27]:
+          - link "ea molestias quasi exercitationem repellat qui ipsa sit aut" [ref=e28] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e29]:
+          - link "eum et est occaecati" [ref=e30] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e31]:
+          - link "nesciunt quas odio" [ref=e32] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e33]:
+          - link "dolorem eum magni eos aperiam quia" [ref=e34] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e35]:
+          - link "magnam facilis autem" [ref=e36] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e37]:
+          - link "dolorem dolore est ipsam" [ref=e38] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e39]:
+          - link "nesciunt iure omnis dolorem tempora et accusantium" [ref=e40] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e41]:
+          - link "optio molestias id quia eum" [ref=e42] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e43]:
+          - link "et ea vero quia laudantium autem" [ref=e44] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e45]:
+          - link "in quibusdam tempore odit est dolorem" [ref=e46] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e47]:
+          - link "dolorum ut in voluptas mollitia et saepe quo animi" [ref=e48] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e49]:
+          - link "voluptatem eligendi optio" [ref=e50] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e51]:
+          - link "eveniet quod temporibus" [ref=e52] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e53]:
+          - link "sint suscipit perspiciatis velit dolorum rerum ipsa laboriosam odio" [ref=e54] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e55]:
+          - link "fugit voluptas sed molestias voluptatem provident" [ref=e56] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e57]:
+          - link "voluptate et itaque vero tempora molestiae" [ref=e58] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e59]:
+          - link "adipisci placeat illum aut reiciendis qui" [ref=e60] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e61]:
+          - link "doloribus ad provident suscipit at" [ref=e62] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e63]:
+          - link "asperiores ea ipsam voluptatibus modi minima quia sint" [ref=e64] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e65]:
+          - link "dolor sint quo a velit explicabo quia nam" [ref=e66] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e67]:
+          - link "maxime id vitae nihil numquam" [ref=e68] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e69]:
+          - link "autem hic labore sunt dolores incidunt" [ref=e70] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e71]:
+          - link "rem alias distinctio quo quis" [ref=e72] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e73]:
+          - link "est et quae odit qui non" [ref=e74] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e75]:
+          - link "quasi id et eos tenetur aut quo autem" [ref=e76] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e77]:
+          - link "delectus ullam et corporis nulla voluptas sequi" [ref=e78] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e79]:
+          - link "iusto eius quod necessitatibus culpa ea" [ref=e80] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e81]:
+          - link "a quo magni similique perferendis" [ref=e82] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e83]:
+          - link "ullam ut quidem id aut vel consequuntur" [ref=e84] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e85]:
+          - link "doloremque illum aliquid sunt" [ref=e86] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e87]:
+          - link "qui explicabo molestiae dolorem" [ref=e88] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e89]:
+          - link "magnam ut rerum iure" [ref=e90] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e91]:
+          - link "id nihil consequatur molestias animi provident" [ref=e92] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e93]:
+          - link "fuga nam accusamus voluptas reiciendis itaque" [ref=e94] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e95]:
+          - link "provident vel ut sit ratione est" [ref=e96] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e97]:
+          - link "explicabo et eos deleniti nostrum ab id repellendus" [ref=e98] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e99]:
+          - link "eos dolorem iste accusantium est eaque quam" [ref=e100] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e101]:
+          - link "enim quo cumque" [ref=e102] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e103]:
+          - link "non est facere" [ref=e104] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e105]:
+          - link "commodi ullam sint et excepturi error explicabo praesentium voluptas" [ref=e106] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e107]:
+          - link "eligendi iste nostrum consequuntur adipisci praesentium sit beatae perferendis" [ref=e108] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e109]:
+          - link "optio dolor molestias sit" [ref=e110] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e111]:
+          - link "ut numquam possimus omnis eius suscipit laudantium iure" [ref=e112] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e113]:
+          - link "aut quo modi neque nostrum ducimus" [ref=e114] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e115]:
+          - link "quibusdam cumque rem aut deserunt" [ref=e116] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e117]:
+          - link "ut voluptatem illum ea doloribus itaque eos" [ref=e118] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e119]:
+          - link "laborum non sunt aut ut assumenda perspiciatis voluptas" [ref=e120] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e121]:
+          - link "repellendus qui recusandae incidunt voluptates tenetur qui omnis exercitationem" [ref=e122] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e123]:
+          - link "soluta aliquam aperiam consequatur illo quis voluptas" [ref=e124] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e125]:
+          - link "qui enim et consequuntur quia animi quis voluptate quibusdam" [ref=e126] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e127]:
+          - link "ut quo aut ducimus alias" [ref=e128] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e129]:
+          - link "sit asperiores ipsam eveniet odio non quia" [ref=e130] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e131]:
+          - link "sit vel voluptatem et non libero" [ref=e132] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e133]:
+          - link "qui et at rerum necessitatibus" [ref=e134] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e135]:
+          - link "sed ab est est" [ref=e136] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e137]:
+          - link "voluptatum itaque dolores nisi et quasi" [ref=e138] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e139]:
+          - link "qui commodi dolor at maiores et quis id accusantium" [ref=e140] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e141]:
+          - link "consequatur placeat omnis quisquam quia reprehenderit fugit veritatis facere" [ref=e142] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e143]:
+          - link "voluptatem doloribus consectetur est ut ducimus" [ref=e144] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e145]:
+          - link "beatae enim quia vel" [ref=e146] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e147]:
+          - link "voluptas blanditiis repellendus animi ducimus error sapiente et suscipit" [ref=e148] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e149]:
+          - link "et fugit quas eum in in aperiam quod" [ref=e150] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e151]:
+          - link "consequatur id enim sunt et et" [ref=e152] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e153]:
+          - link "repudiandae ea animi iusto" [ref=e154] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e155]:
+          - link "aliquid eos sed fuga est maxime repellendus" [ref=e156] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e157]:
+          - link "odio quis facere architecto reiciendis optio" [ref=e158] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e159]:
+          - link "fugiat quod pariatur odit minima" [ref=e160] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e161]:
+          - link "voluptatem laborum magni" [ref=e162] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e163]:
+          - link "et iusto veniam et illum aut fuga" [ref=e164] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e165]:
+          - link "sint hic doloribus consequatur eos non id" [ref=e166] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e167]:
+          - link "consequuntur deleniti eos quia temporibus ab aliquid at" [ref=e168] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e169]:
+          - link "enim unde ratione doloribus quas enim ut sit sapiente" [ref=e170] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e171]:
+          - link "dignissimos eum dolor ut enim et delectus in" [ref=e172] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e173]:
+          - link "doloremque officiis ad et non perferendis" [ref=e174] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e175]:
+          - link "necessitatibus quasi exercitationem odio" [ref=e176] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e177]:
+          - link "quam voluptatibus rerum veritatis" [ref=e178] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e179]:
+          - link "pariatur consequatur quia magnam autem omnis non amet" [ref=e180] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e181]:
+          - link "labore in ex et explicabo corporis aut quas" [ref=e182] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e183]:
+          - link "tempora rem veritatis voluptas quo dolores vero" [ref=e184] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e185]:
+          - link "laudantium voluptate suscipit sunt enim enim" [ref=e186] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e187]:
+          - link "odit et voluptates doloribus alias odio et" [ref=e188] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e189]:
+          - link "optio ipsam molestias necessitatibus occaecati facilis veritatis dolores aut" [ref=e190] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e191]:
+          - link "dolore veritatis porro provident adipisci blanditiis et sunt" [ref=e192] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e193]:
+          - link "placeat quia et porro iste" [ref=e194] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e195]:
+          - link "nostrum quis quasi placeat" [ref=e196] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e197]:
+          - link "sapiente omnis fugit eos" [ref=e198] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e199]:
+          - link "sint soluta et vel magnam aut ut sed qui" [ref=e200] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e201]:
+          - link "ad iusto omnis odit dolor voluptatibus" [ref=e202] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e203]:
+          - link "aut amet sed" [ref=e204] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e205]:
+          - link "ratione ex tenetur perferendis" [ref=e206] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e207]:
+          - link "beatae soluta recusandae" [ref=e208] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e209]:
+          - link "qui qui voluptates illo iste minima" [ref=e210] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e211]:
+          - link "id minus libero illum nam ad officiis" [ref=e212] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e213]:
+          - link "quaerat velit veniam amet cupiditate aut numquam ut sequi" [ref=e214] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e215]:
+          - link "quas fugiat ut perspiciatis vero provident" [ref=e216] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e217]:
+          - link "laboriosam dolor voluptates" [ref=e218] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e219]:
+          - link "temporibus sit alias delectus eligendi possimus magni" [ref=e220] [cursor=pointer]:
+            - /url: "#"
+        - paragraph [ref=e221]:
+          - link "at nam consequatur ea labore ea harum" [ref=e222] [cursor=pointer]:
+            - /url: "#"
+    - generic [ref=e16]:
+      - link "Home" [ref=e17] [cursor=pointer]:
+        - /url: /
+      - link "About" [ref=e18] [cursor=pointer]:
+        - /url: /about
+    - separator [ref=e19]
+    - heading "Welcome Home!" [level=3] [ref=e21]
+  - generic [ref=e226]:
+    - generic [ref=e228]:
+      - button [ref=e229] [cursor=pointer]:
+        - img [ref=e230]
+      - button [ref=e231] [cursor=pointer]:
+        - img [ref=e232]
+      - button [ref=e237] [cursor=pointer]:
+        - img [ref=e238]
+      - generic [ref=e249]:
+        - button [ref=e250] [cursor=pointer]:
+          - img [ref=e251]
+        - button [ref=e257] [cursor=pointer]:
+          - img [ref=e258]
+    - generic [ref=e263]:
+      - generic [ref=e264]:
+        - heading "TanStack Query" [level=3] [ref=e266] [cursor=pointer]
+        - heading "TanStack Router" [level=3] [ref=e268] [cursor=pointer]
+        - heading "TanStack Router" [level=3] [ref=e270] [cursor=pointer]
+        - heading "Package.json" [level=3] [ref=e272] [cursor=pointer]
+      - heading "✨ Add More" [level=3] [ref=e274] [cursor=pointer]

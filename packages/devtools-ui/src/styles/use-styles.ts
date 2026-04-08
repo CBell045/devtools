@@ -124,6 +124,21 @@ const stylesFactory = (theme: TanStackDevtoolsTheme) => {
   const { fontFamily } = font
 
   const t = (light: string, dark: string) => (theme === 'light' ? light : dark)
+  const controlSurface = t(colors.white, colors.darkGray[800])
+  const controlBorder = t(colors.gray[300], colors.gray[700])
+  const panelSurface = t(
+    'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
+    'linear-gradient(180deg, #1b2130 0%, #121722 100%)',
+  )
+  const panelHairline = t('rgba(15, 23, 42, 0.08)', 'rgba(255, 255, 255, 0.08)')
+  const softShadow = t(
+    '0 14px 32px rgba(15, 23, 42, 0.08)',
+    '0 16px 36px rgba(0, 0, 0, 0.35)',
+  )
+  const focusRing = t(
+    '0 0 0 3px rgba(59, 130, 246, 0.2)',
+    '0 0 0 3px rgba(96, 165, 250, 0.3)',
+  )
   const buildButtonVariant = (variant: ButtonVariant) => {
     const v = buttonVariantColors[variant]
     const outlineColor = t(v.outline.light, v.outline.dark)
@@ -243,13 +258,13 @@ const stylesFactory = (theme: TanStackDevtoolsTheme) => {
     select: css`
       appearance: none;
       width: 100%;
-      padding: 0.5rem 3rem 0.5rem 0.75rem;
-      border-radius: 0.375rem;
-      background-color: ${t(colors.gray[50], colors.darkGray[800])};
+      padding: 0.6rem 3rem 0.6rem 0.9rem;
+      border-radius: 0.75rem;
+      background-color: ${controlSurface};
       color: ${t(colors.gray[900], colors.gray[100])};
-      border: 1px solid ${t(colors.gray[200], colors.gray[800])};
+      border: 1px solid ${controlBorder};
       font-size: 0.875rem;
-      transition: all 0.15s ease;
+      transition: all 0.2s ease;
       cursor: pointer;
 
       /* Custom arrow */
@@ -259,13 +274,17 @@ const stylesFactory = (theme: TanStackDevtoolsTheme) => {
       background-size: 1.25rem;
 
       &:hover {
-        border-color: ${t(colors.gray[300], colors.gray[700])};
+        border-color: ${t(colors.gray[400], colors.gray[600])};
+        box-shadow: ${t(
+          '0 6px 18px rgba(15, 23, 42, 0.08)',
+          '0 8px 20px rgba(0, 0, 0, 0.25)',
+        )};
       }
 
       &:focus {
         outline: none;
-        border-color: ${colors.gray[400]};
-        box-shadow: 0 0 0 3px ${t(colors.gray[200], colors.gray[800])};
+        border-color: ${t(colors.blue[500], colors.blue[400])};
+        box-shadow: ${focusRing};
       }
     `,
     inputWrapper: css`
@@ -295,27 +314,31 @@ const stylesFactory = (theme: TanStackDevtoolsTheme) => {
       appearance: none;
       box-sizing: border-box;
       width: 100%;
-      padding: 0.5rem 0.75rem;
-      border-radius: 0.375rem;
-      background-color: ${t(colors.gray[50], colors.darkGray[800])};
+      padding: 0.6rem 0.9rem;
+      border-radius: 0.75rem;
+      background-color: ${controlSurface};
       color: ${t(colors.gray[900], colors.gray[100])};
-      border: 1px solid ${t(colors.gray[200], colors.gray[800])};
+      border: 1px solid ${controlBorder};
       font-size: 0.875rem;
       font-family: ${fontFamily.mono};
-      transition: all 0.15s ease;
+      transition: all 0.2s ease;
 
       &::placeholder {
         color: ${t(colors.gray[400], colors.gray[500])};
       }
 
       &:hover {
-        border-color: ${t(colors.gray[300], colors.gray[700])};
+        border-color: ${t(colors.gray[400], colors.gray[600])};
+        box-shadow: ${t(
+          '0 6px 18px rgba(15, 23, 42, 0.08)',
+          '0 8px 20px rgba(0, 0, 0, 0.25)',
+        )};
       }
 
       &:focus {
         outline: none;
-        border-color: ${t(colors.gray[400], colors.gray[600])};
-        box-shadow: 0 0 0 3px ${t(colors.gray[200], colors.gray[800])};
+        border-color: ${t(colors.blue[500], colors.blue[400])};
+        box-shadow: ${focusRing};
       }
     `,
     checkboxWrapper: css`
@@ -324,12 +347,13 @@ const stylesFactory = (theme: TanStackDevtoolsTheme) => {
       gap: 0.75rem;
       cursor: pointer;
       user-select: none;
-      padding: 0.375rem;
-      border-radius: 0.375rem;
-      transition: background-color 0.15s ease;
+      padding: 0.5rem;
+      border-radius: 0.75rem;
+      transition: all 0.2s ease;
 
       &:hover {
         background-color: ${t(colors.gray[50], colors.darkGray[900])};
+        box-shadow: inset 0 0 0 1px ${panelHairline};
       }
     `,
     checkboxContainer: css`
@@ -346,11 +370,11 @@ const stylesFactory = (theme: TanStackDevtoolsTheme) => {
       width: 1.25rem;
       height: 1.25rem;
       border: 2px solid ${t(colors.gray[300], colors.gray[700])};
-      border-radius: 0.25rem;
-      background-color: ${t(colors.gray[50], colors.darkGray[800])};
+      border-radius: 0.4rem;
+      background-color: ${controlSurface};
       display: grid;
       place-items: center;
-      transition: all 0.15s ease;
+      transition: all 0.2s ease;
       flex-shrink: 0;
       margin-top: 0.125rem;
 
@@ -359,8 +383,11 @@ const stylesFactory = (theme: TanStackDevtoolsTheme) => {
       }
 
       &:checked {
-        background-color: ${t(colors.gray[900], colors.gray[100])};
-        border-color: ${t(colors.gray[900], colors.gray[100])};
+        background: ${t(
+          'linear-gradient(145deg, #111827 0%, #334155 100%)',
+          'linear-gradient(145deg, #e2e8f0 0%, #cbd5e1 100%)',
+        )};
+        border-color: ${t(colors.gray[900], colors.gray[200])};
       }
 
       &:checked::after {
@@ -393,18 +420,32 @@ const stylesFactory = (theme: TanStackDevtoolsTheme) => {
         justify-content: center;
         font-family: ${tokens.font.fontFamily.sans};
         font-size: 0.8rem;
-        font-weight: 500;
-        border-radius: 0.375rem;
-        padding: 0.375rem 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        border-radius: 0.8rem;
+        padding: 0.45rem 0.85rem;
         cursor: pointer;
         transition:
-          background 0.15s,
-          color 0.15s,
-          border 0.15s,
-          box-shadow 0.15s;
+          transform 0.12s ease,
+          background 0.2s,
+          color 0.2s,
+          border 0.2s,
+          box-shadow 0.2s;
         outline: none;
         border-width: 1px;
         border-style: solid;
+        box-shadow: ${t(
+          '0 6px 16px rgba(15, 23, 42, 0.1)',
+          '0 8px 20px rgba(0, 0, 0, 0.25)',
+        )};
+
+        &:hover {
+          transform: translateY(-1px);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
       `,
       variant(variant: ButtonVariant, outline?: boolean, ghost?: boolean) {
         const v = buttonVariants[variant]
@@ -432,17 +473,24 @@ const stylesFactory = (theme: TanStackDevtoolsTheme) => {
         gap: ${tokens.size[1.5]};
         box-sizing: border-box;
         height: ${tokens.size[6.5]};
-        background: ${t(colors.gray[50], colors.darkGray[500])};
+        background: ${t(
+          'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
+          'linear-gradient(180deg, #202635 0%, #171c27 100%)',
+        )};
         color: ${t(colors.gray[700], colors.gray[300])};
-        border-radius: ${tokens.border.radius.sm};
+        border-radius: ${tokens.border.radius.lg};
         font-size: ${font.size.sm};
         padding: ${tokens.size[1]};
         padding-left: ${tokens.size[1.5]};
         align-items: center;
         font-weight: ${font.weight.medium};
-        border: ${t('1px solid ' + colors.gray[300], '1px solid transparent')};
+        border: 1px solid ${panelHairline};
         user-select: none;
         position: relative;
+        box-shadow: ${t(
+          '0 8px 18px rgba(15, 23, 42, 0.08)',
+          '0 10px 20px rgba(0, 0, 0, 0.25)',
+        )};
         &:focus-visible {
           outline-offset: 2px;
           outline: 2px solid ${t(colors.blue[700], colors.blue[800])};
@@ -584,9 +632,15 @@ const stylesFactory = (theme: TanStackDevtoolsTheme) => {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: ${tokens.size[2]} ${tokens.size[2.5]};
+        padding: ${tokens.size[2.5]} ${tokens.size[3]};
         gap: ${tokens.size[2.5]};
-        border-bottom: ${t(colors.gray[300], colors.darkGray[500])} 1px solid;
+        border-bottom: 1px solid ${panelHairline};
+        background: ${panelSurface};
+        box-shadow: ${t(
+          '0 8px 20px rgba(15, 23, 42, 0.06)',
+          '0 10px 26px rgba(0, 0, 0, 0.28)',
+        )};
+        backdrop-filter: blur(12px);
         align-items: center;
       `,
       logoAndToggleContainer: css`
@@ -641,10 +695,13 @@ const stylesFactory = (theme: TanStackDevtoolsTheme) => {
       main: css`
         margin-bottom: 1.5rem;
         padding: 1rem;
-        background-color: ${t(colors.gray[50], colors.darkGray[800])};
-        border: 1px solid ${t(colors.gray[200], colors.gray[800])};
-        border-radius: 0.5rem;
-        box-shadow: none;
+        background: ${t(
+          'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
+          'linear-gradient(180deg, #1f2634 0%, #171d29 100%)',
+        )};
+        border: 1px solid ${panelHairline};
+        border-radius: 1rem;
+        box-shadow: ${softShadow};
       `,
       title: css`
         font-size: 1rem;
@@ -678,7 +735,11 @@ const stylesFactory = (theme: TanStackDevtoolsTheme) => {
     mainPanel: {
       panel: (withPadding: boolean) => css`
         padding: ${withPadding ? tokens.size[3] : 0};
-        background: ${t(colors.gray[50], colors.darkGray[700])};
+        background: ${t(
+          'radial-gradient(circle at top right, rgba(59, 130, 246, 0.08), transparent 48%), linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%)',
+          'radial-gradient(circle at top right, rgba(96, 165, 250, 0.18), transparent 42%), linear-gradient(180deg, #121722 0%, #0f141d 100%)',
+        )};
+        border-radius: ${withPadding ? border.radius['2xl'] : 0};
         overflow-y: auto;
         height: 100%;
       `,
